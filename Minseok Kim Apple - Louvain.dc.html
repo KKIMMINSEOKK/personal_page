@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="./image-slot.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fff; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: inherit; margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: #0066cc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  [data-nav] a:hover { text-decoration: none; background: rgba(0,0,0,0.055); }
+  @keyframes navPulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 0 0 rgba(0,113,227,0.35); }
+    50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 0 5px rgba(0,113,227,0); }
+  }
+  [data-pulse] { animation: navPulse 2.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { [data-pulse] { animation: none; } }
+</style>
+</helmet>
+
+<div style="font-family:-apple-system,'SF Pro Text','Pretendard','Helvetica Neue',sans-serif; color:#1d1d1f; background:#fff; min-height:100%; font-size:17px; line-height:1.5; letter-spacing:-0.01em">
+
+  <header data-header="1" style="position:fixed; top:0; left:0; right:0; z-index:40; display:flex; justify-content:center; pointer-events:none">
+    <div data-pill="1" style="position:relative; margin-top:16px; height:46px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:999px; background:rgba(255,255,255,0.62); backdrop-filter:saturate(180%) blur(18px); -webkit-backdrop-filter:saturate(180%) blur(18px); box-shadow:0 1px 2px rgba(0,0,0,0.05), 0 8px 28px rgba(0,0,0,0.07); border:1px solid rgba(255,255,255,0.7); pointer-events:auto; width:138px; transition:width .3s cubic-bezier(.22,.61,.36,1), box-shadow .2s ease, background .2s ease">
+      <div data-collapsed="1" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:9px; font-size:13px; font-weight:500; color:#1d1d1f; letter-spacing:-0.01em; transition:opacity .14s ease, transform .2s cubic-bezier(.22,.61,.36,1)">
+        <span data-pulse="1" style="width:6px; height:6px; border-radius:50%; background:#0071e3; display:block"></span>
+        <span>Minseok Kim</span>
+        <span data-chev="1" style="font-size:11px; color:#86868b; transition:transform .22s cubic-bezier(.22,.61,.36,1)">⌄</span>
+      </div>
+      <nav data-nav="1" style="display:flex; align-items:center; gap:4px; padding:0 8px; white-space:nowrap; font-size:13px">
+        <a href="#publications" style="color:#1d1d1f; padding:7px 13px; border-radius:999px; transition:background .25s cubic-bezier(.22,.61,.36,1), color .25s ease">Publications</a>
+        <a href="#awards" style="color:#1d1d1f; padding:7px 13px; border-radius:999px; transition:background .25s cubic-bezier(.22,.61,.36,1), color .25s ease">Awards</a>
+        <a href="#education" style="color:#1d1d1f; padding:7px 13px; border-radius:999px; transition:background .25s cubic-bezier(.22,.61,.36,1), color .25s ease">Education</a>
+        <a href="#patents" style="color:#1d1d1f; padding:7px 13px; border-radius:999px; transition:background .25s cubic-bezier(.22,.61,.36,1), color .25s ease">Patents</a>
+        <a href="#experience" style="color:#1d1d1f; padding:7px 13px; border-radius:999px; transition:background .25s cubic-bezier(.22,.61,.36,1), color .25s ease">Experience</a>
+        <a href="#contact" style="color:#1d1d1f; padding:7px 13px; border-radius:999px; transition:background .25s cubic-bezier(.22,.61,.36,1), color .25s ease">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section style="position:relative; text-align:center; padding:88px 22px 76px; overflow:hidden; min-height:100vh; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center">
+      <canvas id="graph-hero" style="position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:auto; cursor:crosshair"></canvas>
+      <div data-louvain-status="1" style="position:absolute; left:50%; bottom:26px; transform:translateX(-50%); display:flex; align-items:center; gap:10px; font-size:11px; letter-spacing:0.02em; color:#86868b; background:rgba(255,255,255,0.6); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); border:1px solid rgba(0,0,0,0.05); border-radius:999px; padding:7px 14px; white-space:nowrap; transition:opacity .4s ease">
+        <span data-louvain-dot="1" style="width:6px; height:6px; border-radius:50%; background:#0071e3; display:block; transition:background .4s ease"></span>
+        <span data-louvain-text="1">Community detection</span>
+        <span style="width:1px; height:12px; background:rgba(0,0,0,0.1); display:block"></span>
+        <span style="color:#b0aeb3">drag a node · click empty space to add one</span>
+      </div>
+      <div style="position:relative; max-width:900px; margin:0 auto">
+        <div style="font-size:21px; font-weight:600; color:#0066cc; margin-bottom:10px">AIGS, UNIST</div>
+        <h1 style="font-size:clamp(52px, 7.2vw, 80px); line-height:1.05; font-weight:700; letter-spacing:-0.025em; margin:0 0 14px">Minseok Kim</h1>
+        <p style="font-size:clamp(21px, 2.4vw, 26px); line-height:1.3; font-weight:400; color:#1d1d1f; max-width:22ch; margin:0 auto 12px">Graph mining, at the scale of real communities.</p>
+        <p style="font-size:17px; color:#6e6e73; max-width:56ch; margin:0 auto 26px">M.S. student in the Artificial Intelligence Graduate School, UNIST — Data Mining Lab. Cohesive subgraph discovery and hypergraph representation learning.</p>
+        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap; font-size:17px">
+          <a href="#publications" style="background:#0071e3; color:#fff; padding:12px 22px; border-radius:980px; font-size:15px">See publications</a>
+          <a href="https://sites.google.com/view/dm-unist/members_1/minseok" target="_blank" rel="noopener" style="padding:12px 4px; font-size:15px">Lab profile&nbsp;›</a>
+        </div>
+      </div>
+
+    </section>
+
+    <section style="background:#f5f5f7; padding:76px 22px">
+      <div style="max-width:1024px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:28px; text-align:center">
+        <div>
+          <div data-count="10" style="font-size:56px; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums">10</div>
+          <div style="font-size:15px; color:#6e6e73; margin-top:6px">Papers</div>
+        </div>
+        <div>
+          <div data-count="5" style="font-size:56px; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums">5</div>
+          <div style="font-size:15px; color:#6e6e73; margin-top:6px">Patent applications</div>
+        </div>
+        <div>
+          <div data-count="2" style="font-size:56px; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums">2</div>
+          <div style="font-size:15px; color:#6e6e73; margin-top:6px">Awards &amp; honors</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:92px 22px">
+      <div style="max-width:1024px; margin:0 auto; display:grid; grid-template-columns:240px minmax(0,1fr); gap:56px; align-items:center">
+        <div style="border-radius:18px; overflow:hidden; background:#f5f5f7; box-shadow:0 12px 30px rgba(0,0,0,0.08)">
+          <image-slot id="apple-portrait" shape="rect" fit="cover" style="width:240px;height:320px" placeholder="Drop your portrait"></image-slot>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:600; color:#0066cc; margin-bottom:10px">About</div>
+          <h2 style="font-size:36px; font-weight:700; letter-spacing:-0.02em; line-height:1.2; margin-bottom:14px">Minseok Kim 김민석</h2>
+          <p style="font-size:19px; color:#6e6e73; margin:0; max-width:52ch">M.S. student at the Artificial Intelligence Graduate School, UNIST, in the <a href="https://sites.google.com/view/dm-unist/home" target="_blank" rel="noopener">Data Mining Lab</a> since March 2026. I work on cohesive subgraph discovery, community search, and hypergraph representation learning.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications" style="background:#f5f5f7; padding:92px 22px">
+      <div style="max-width:1024px; margin:0 auto">
+        <h2 style="font-size:48px; font-weight:700; letter-spacing:-0.02em; text-align:center; margin-bottom:14px">Publications</h2>
+        <p style="font-size:19px; color:#6e6e73; text-align:center; margin:0 auto 28px">Names in bold are mine. Braces {} mark equal contribution. An asterisk * marks the corresponding author.</p>
+
+        <div style="font-size:13px; font-weight:600; color:#0066cc; margin-bottom:16px">International conference / journal</div>
+        <div style="background:#fff; border-radius:22px; padding:8px 36px; margin-bottom:56px">
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:26px 0; border-bottom:1px solid #e8e8ed">
+            <div>
+              <div style="font-size:19px; font-weight:600; line-height:1.35; margin-bottom:6px">The s-Hypercore: A Cohesive Subhypergraph Model Based on Decayed Engagement Strength</div>
+              <div style="font-size:16px; color:#6e6e73"><strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Dahee Kim, Taejoon Han, Junghoon Kim*, Seungil Wi, Jonghyeok Park</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">IEEE TKDE 2027<br>SCIE Q1</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:26px 0; border-bottom:1px solid #e8e8ed">
+            <div>
+              <div style="font-size:19px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://doi.org/10.1145/3746252.3760845" target="_blank" rel="noopener">When User Engagement Meets Structural Cohesiveness: A Decay-Driven Approach to Hypergraph Core</a></div>
+              <div style="font-size:16px; color:#6e6e73">Hyewon Kim, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Dahee Kim, Junghoon Kim</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">ACM CIKM 2025<br>Short paper</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:26px 0; border-bottom:1px solid #e8e8ed">
+            <div>
+              <div style="font-size:19px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://doi.org/10.1016/j.knosys.2025.115195" target="_blank" rel="noopener">Uncovering High-Order Cohesive Structures: Efficient (k,g)-Core Computation and Decomposition in Hypergraphs</a></div>
+              <div style="font-size:16px; color:#6e6e73">Dahee Kim, Hyewon Kim, Song Kim, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Junghoon Kim, Yeon-Chang Lee, Sungsu Lim</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">Knowledge-Based Systems 2025<br>SCIE Q1</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:26px 0">
+            <div>
+              <div style="font-size:19px; font-weight:600; line-height:1.35; color:#86868b">Add a paper — title</div>
+              <div style="font-size:16px; color:#86868b; margin-top:6px">Authors</div>
+            </div>
+            <div style="font-size:15px; color:#86868b">Venue, Year</div>
+          </div>
+        </div>
+
+        <div style="font-size:13px; font-weight:600; color:#0066cc; margin-bottom:16px">Domestic conference / journal</div>
+        <div style="background:#fff; border-radius:22px; padding:8px 36px">
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
+            <div>
+              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003293151" target="_blank" rel="noopener">양자 최소 k-core 탐색 알고리즘</a></div>
+              <div style="font-size:16px; color:#6e6e73">Song Kim, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Junghoon Kim, Woongjae Choo, Deokhyeon Kim</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">데이터베이스 연구 2025</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
+            <div>
+              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003240013" target="_blank" rel="noopener">(k,o)-core: Cohesive Subgraph Mining in Multi-Order Graphs</a></div>
+              <div style="font-size:16px; color:#6e6e73">{<strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Hyewon Kim}, Song Kim, Junghoon Kim</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">데이터베이스 연구 2025<br>Equal contribution</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
+            <div>
+              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/1ThsaXoOXNz1fNTjNVUc1WzR2XEMUzXBP/view?usp=sharing" target="_blank" rel="noopener">Decay-Driven Analysis of Hypergraph Cores: Linking Engagement with Cohesion</a></div>
+              <div style="font-size:16px; color:#6e6e73"><strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Dahee Kim, Junghoon Kim</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">KDBC 2025 · WiP<br>Best poster</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
+            <div>
+              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/1AGcRID44nwagj_cyQjpw1rGXWYW_IrkT/view?usp=sharing" target="_blank" rel="noopener">Weighted Structural Similarity for Density-Based Graph Clustering</a></div>
+              <div style="font-size:16px; color:#6e6e73">{Seungchan Choi, Taejoon Han}, Dahee Kim, Hyewon Kim, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Junghoon Kim</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">KDBC 2025 · WiP</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
+            <div>
+              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/12A7jzrjAblFHxdVN3UH2ACUVOv-LEYNV/view?usp=sharing" target="_blank" rel="noopener">NHSCAN: Node-based Hypergraph SCAN</a></div>
+              <div style="font-size:16px; color:#6e6e73">Taejoon Han, Seungchan Choi, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Hyewon Kim, Dahee Kim, Junghoon Kim</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">KDBC 2025 · WiP</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
+            <div>
+              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/1ubA-rUaiQq5tI0uEd7C2K8MZ4fU-ga5s/view?usp=sharing" target="_blank" rel="noopener">A Trie Framework for Efficient Core Computation in Hypergraphs</a></div>
+              <div style="font-size:16px; color:#6e6e73">Dahee Kim, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Hyeongmin Son, Junghoon Kim</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">KDBC 2025 · WiP</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0">
+            <div>
+              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/1v93Up0ZXiHH7KbDYQYmF2UWhvj8Ny3pr/view?usp=sharing" target="_blank" rel="noopener">QROM 기반 진폭추정을 이용한 단일 후보 빈발성 판정: 대규모 트랜잭션 DB에서의 실용적 양자 접근</a></div>
+              <div style="font-size:16px; color:#6e6e73">Woongjae Choo, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Deokhyeon Kim, Song Kim, Junghoon Kim</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">KDBC 2025</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards" style="padding:92px 22px">
+      <div style="max-width:1024px; margin:0 auto">
+        <h2 style="font-size:48px; font-weight:700; letter-spacing:-0.02em; text-align:center; margin-bottom:48px">Awards</h2>
+        <div style="background:#f5f5f7; border-radius:22px; padding:8px 36px">
+          <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0; border-bottom:1px solid #e0e0e5">
+            <div style="font-size:15px; color:#6e6e73">2025</div>
+            <div>
+              <div style="font-size:19px; font-weight:600">우수포스터상 — Best Poster Award</div>
+              <div style="font-size:16px; color:#6e6e73; margin-top:4px">Korea Database Conference 2025 · <a href="https://drive.google.com/file/d/1_hwYNetzSIZiL218NQqjDGNsWuCM55_r/view?usp=sharing" target="_blank" rel="noopener">certificate</a></div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0; border-bottom:1px solid #e0e0e5">
+            <div style="font-size:15px; color:#6e6e73">2026.03 — Present</div>
+            <div>
+              <div style="font-size:19px; font-weight:600">UNIST Scholarship Recipient</div>
+              <div style="font-size:16px; color:#6e6e73; margin-top:4px">Ulsan National Institute of Science and Technology</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0">
+            <div style="font-size:15px; color:#86868b">YYYY</div>
+            <div>
+              <div style="font-size:19px; font-weight:600; color:#86868b">Add an award</div>
+              <div style="font-size:16px; color:#86868b; margin-top:4px">Issuing body · note or link</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" style="background:#f5f5f7; padding:92px 22px">
+      <div style="max-width:1024px; margin:0 auto">
+        <h2 style="font-size:48px; font-weight:700; letter-spacing:-0.02em; text-align:center; margin-bottom:48px">Education</h2>
+        <div style="background:#fff; border-radius:22px; padding:12px 36px">
+          <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0; border-bottom:1px solid #e8e8ed">
+            <div style="font-size:15px; color:#6e6e73">2026.03 — Present</div>
+            <div>
+              <div style="font-size:19px; font-weight:600">M.S. in Artificial Intelligence</div>
+              <div style="font-size:16px; color:#6e6e73; margin-top:4px">AIGS, UNIST · Advisor Junghoon Kim · Data Mining Lab</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0">
+            <div style="font-size:15px; color:#86868b">YYYY.MM — YYYY.MM</div>
+            <div>
+              <div style="font-size:19px; font-weight:600; color:#86868b">B.S. in — add your degree</div>
+              <div style="font-size:16px; color:#86868b; margin-top:4px">University · Department · honors, thesis</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="patents" style="padding:92px 22px">
+      <div style="max-width:1024px; margin:0 auto">
+        <h2 style="font-size:48px; font-weight:700; letter-spacing:-0.02em; text-align:center; margin-bottom:14px">Patents</h2>
+        <p style="font-size:19px; color:#6e6e73; text-align:center; margin:0 auto 48px">Korean applications, filed with the Data Mining Lab.</p>
+        <div style="background:#f5f5f7; border-radius:22px; padding:8px 36px">
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:28px; padding:22px 0; border-bottom:1px solid #e8e8ed">
+            <div style="font-size:17px; line-height:1.5">하이퍼그래프에서 감쇠 기반 참여 강도를 이용한 응집적 부분 하이퍼그래프 탐색 장치 및 방법</div>
+            <div style="font-size:15px; color:#6e6e73">10-2026-0096258 · 2026.05.27</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:28px; padding:22px 0; border-bottom:1px solid #e8e8ed">
+            <div style="font-size:17px; line-height:1.5">QROM에 기초하여 대규모 거래 데이터에 대한 단일 후보의 빈발성을 판정하기 위한 방법 및 전자 장치</div>
+            <div style="font-size:15px; color:#6e6e73">10-2026-0050739 · 2026.03.20</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:28px; padding:22px 0; border-bottom:1px solid #e8e8ed">
+            <div style="font-size:17px; line-height:1.5">접두사 트리에 기초하여 하이퍼그래프에서 코어를 식별하기 위한 방법 및 전자 장치</div>
+            <div style="font-size:15px; color:#6e6e73">10-2026-0048905 · 2026.03.18</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:28px; padding:22px 0; border-bottom:1px solid #e8e8ed">
+            <div style="font-size:17px; line-height:1.5">하이퍼엣지 크기 감쇠 기반 (K, S)-코어 모델 및 효율적 탐색 알고리즘</div>
+            <div style="font-size:15px; color:#6e6e73">10-2025-0166433 · 2025.11.06</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:28px; padding:22px 0">
+            <div style="font-size:17px; line-height:1.5">멀티 오더 그래프에서 응집 서브그래프 식별을 위한 장치 및 방법</div>
+            <div style="font-size:15px; color:#6e6e73">10-2025-0149890 · 2025.10.16</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" style="background:#f5f5f7; padding:92px 22px">
+      <div style="max-width:1024px; margin:0 auto">
+        <h2 style="font-size:48px; font-weight:700; letter-spacing:-0.02em; text-align:center; margin-bottom:14px">Experience</h2>
+        <p style="font-size:19px; color:#6e6e73; text-align:center; margin:0 auto 48px">Internships, TA work, reviewing, talks.</p>
+        <div style="border:1px solid #e8e8ed; border-radius:22px; padding:12px 36px">
+          <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0; border-bottom:1px solid #e8e8ed">
+            <div style="font-size:15px; color:#86868b">YYYY.MM — YYYY.MM</div>
+            <div>
+              <div style="font-size:19px; font-weight:600; color:#86868b">Role / position</div>
+              <div style="font-size:16px; color:#86868b; margin-top:4px">Organization · one line on what you did</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0">
+            <div style="font-size:15px; color:#86868b">YYYY.MM — YYYY.MM</div>
+            <div>
+              <div style="font-size:19px; font-weight:600; color:#86868b">Role / position</div>
+              <div style="font-size:16px; color:#86868b; margin-top:4px">Organization · one line on what you did</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="padding:92px 22px 76px">
+      <div style="max-width:1024px; margin:0 auto; text-align:center">
+        <h2 style="font-size:48px; font-weight:700; letter-spacing:-0.02em; margin-bottom:14px">Get in touch.</h2>
+        <p style="font-size:19px; color:#6e6e73; max-width:46ch; margin:0 auto 44px">Happy to talk about graphs, hypergraphs, and anything cohesive.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:20px; text-align:left">
+          <div style="background:#f5f5f7; border-radius:18px; padding:24px">
+            <div style="font-size:13px; font-weight:600; color:#86868b; margin-bottom:6px">Email</div>
+            <div style="font-size:16px; color:#86868b">add your address</div>
+          </div>
+          <div style="background:#f5f5f7; border-radius:18px; padding:24px">
+            <div style="font-size:13px; font-weight:600; color:#86868b; margin-bottom:6px">Lab</div>
+            <div style="font-size:16px"><a href="https://sites.google.com/view/dm-unist/home" target="_blank" rel="noopener">DM@UNIST</a></div>
+          </div>
+          <div style="background:#f5f5f7; border-radius:18px; padding:24px">
+            <div style="font-size:13px; font-weight:600; color:#86868b; margin-bottom:6px">Scholar</div>
+            <div style="font-size:16px; color:#86868b">add profile link</div>
+          </div>
+          <div style="background:#f5f5f7; border-radius:18px; padding:24px">
+            <div style="font-size:13px; font-weight:600; color:#86868b; margin-bottom:6px">GitHub</div>
+            <div style="font-size:16px; color:#86868b">add profile link</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="background:#f5f5f7; border-top:1px solid #d2d2d7; padding:22px; font-size:12px; color:#6e6e73">
+      <div style="max-width:1024px; margin:0 auto; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap">
+        <div>UNIST, 50 UNIST-gil, Ulju-gun, Ulsan 44919, Korea</div>
+        <div>© 2026 Minseok Kim · Updated August 2026</div>
+      </div>
+    </footer>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const root = this.el || document;
+    const q = (s) => Array.from(root.querySelectorAll(s));
+    this._cleanup = [];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Scroll reveal
+    const heroSection = q('main section')[0];
+    const candidates = q('main section > div > h2, main section > div > p, main section > div > div, main section article, main section [data-count], main footer > div')
+      .filter((el) => !heroSection || !heroSection.contains(el));
+    // keep only the outermost element of each nested group
+    const targets = candidates.filter((el) => !candidates.some((o) => o !== el && o.contains(el)));
+    if (!reduce) {
+      targets.forEach((el) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(42px)';
+        el.style.transition = 'opacity .75s cubic-bezier(.22,.61,.36,1), transform .75s cubic-bezier(.22,.61,.36,1)';
+      });
+      const show = (el, delay) => {
+        if (el.hasAttribute('data-hidden')) return;
+        el.setAttribute('data-revealed', '1');
+        el.style.transitionDelay = (delay || 0) + 'ms';
+        // don't leave a stagger baked in — later state changes must fire instantly
+        setTimeout(() => { el.style.transitionDelay = '0s'; }, (delay || 0) + 800);
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const sibs = targets.filter((t) => t.parentElement === e.target.parentElement);
+          const i = Math.min(Math.max(sibs.indexOf(e.target), 0), 5);
+          show(e.target, i * 70);
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+      targets.forEach((el) => io.observe(el));
+      // Only what is already on screen at load reveals immediately.
+      requestAnimationFrame(() => {
+        targets.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.92) { show(el, 0); io.unobserve(el); }
+        });
+      });
+      // Position-aware safety net: only reveal what is actually on screen.
+      const sweep = () => targets.forEach((el) => {
+        if (el.hasAttribute('data-revealed') || el.hasAttribute('data-hidden')) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.95 && r.bottom > 0) { show(el, 0); io.unobserve(el); }
+      });
+      window.addEventListener('scroll', sweep, { passive: true });
+      const iv = setInterval(sweep, 500);
+      this._cleanup.push(() => { io.disconnect(); clearInterval(iv); window.removeEventListener('scroll', sweep); });
+    }
+
+    // 2. Counters
+    q('[data-count]').forEach((el) => {
+      const target = parseInt(el.getAttribute('data-count'), 10);
+      if (reduce) { el.textContent = String(target); return; }
+      el.textContent = '0';
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          const dur = 900, t0 = performance.now();
+          const step = (now) => {
+            const p = Math.min((now - t0) / dur, 1);
+            el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.5 });
+      io.observe(el);
+      this._cleanup.push(() => io.disconnect());
+    });
+
+    // 3a. Morphing capsule nav — a small pill that expands into the menu
+    const pill = root.querySelector('[data-pill]');
+    const collapsed = root.querySelector('[data-collapsed]');
+    const chev = root.querySelector('[data-chev]');
+    const navEl = root.querySelector('[data-nav]');
+    const navLinks = q('[data-nav] a');
+    const COLLAPSED_W = 138;
+    let openW = 640;
+    const measure = () => {
+      if (!navEl) return;
+      const prev = pill.style.width;
+      pill.style.width = 'auto';
+      openW = Math.min(navEl.scrollWidth + 18, window.innerWidth - 40);
+      pill.style.width = prev;
+    };
+    navLinks.forEach((a, i) => {
+      a.style.opacity = '0';
+      a.style.transform = 'translateY(-6px)';
+      a.style.pointerEvents = 'none';
+      a.style.transition = 'opacity .14s cubic-bezier(.22,.61,.36,1), transform .14s cubic-bezier(.22,.61,.36,1), background .25s cubic-bezier(.22,.61,.36,1), color .25s ease';
+    });
+    let navOpen = null;
+    const setNav = (open) => {
+      if (navOpen === open) return;
+      navOpen = open;
+      if (pill) {
+        pill.style.width = (open ? openW : COLLAPSED_W) + 'px';
+        pill.style.background = open ? 'rgba(255,255,255,0.78)' : 'rgba(255,255,255,0.62)';
+        pill.style.boxShadow = open
+          ? '0 2px 6px rgba(0,0,0,0.06), 0 16px 44px rgba(0,0,0,0.12)'
+          : '0 1px 2px rgba(0,0,0,0.05), 0 8px 28px rgba(0,0,0,0.07)';
+      }
+      if (collapsed) {
+        collapsed.style.opacity = open ? '0' : '1';
+        collapsed.style.transform = open ? 'translateY(-6px)' : 'none';
+        collapsed.style.pointerEvents = open ? 'none' : 'auto';
+      }
+      if (chev) chev.style.transform = open ? 'rotate(180deg)' : 'none';
+      navLinks.forEach((a, i) => {
+        const d = open ? 30 + i * 10 : 0;
+        a.style.transitionDelay = d + 'ms';
+        a.style.opacity = open ? '1' : '0';
+        a.style.transform = open ? 'none' : 'translateY(-6px)';
+        a.style.pointerEvents = open ? 'auto' : 'none';
+      });
+    };
+    measure();
+    navOpen = null;
+    setNav(false);
+    const navReadyAt = performance.now() + 500;
+    let hideTimer = 0;
+    const openNav = () => { clearTimeout(hideTimer); setNav(true); };
+    const scheduleClose = () => { clearTimeout(hideTimer); setNav(false); };
+    const onPointer = (e) => {
+      if (performance.now() < navReadyAt) return;
+      if (e.clientY < 130) openNav(); else scheduleClose();
+    };
+    const onLeaveWin = () => { clearTimeout(hideTimer); setNav(false); };
+    const onResize2 = () => { measure(); if (navOpen) pill.style.width = openW + 'px'; };
+    window.addEventListener('mousemove', onPointer, { passive: true });
+    document.addEventListener('mouseleave', onLeaveWin);
+    window.addEventListener('resize', onResize2);
+    if (pill) { pill.addEventListener('mouseenter', openNav); pill.addEventListener('mouseleave', scheduleClose); }
+    navLinks.forEach((a) => a.addEventListener('click', () => setTimeout(() => setNav(false), 300)));
+    this._cleanup.push(() => {
+      clearTimeout(hideTimer);
+      window.removeEventListener('mousemove', onPointer);
+      window.removeEventListener('resize', onResize2);
+      document.removeEventListener('mouseleave', onLeaveWin);
+    });
+
+    // 3. Active nav link
+    const links = navLinks;
+    const sections = links.map((a) => root.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const setActive = (id) => links.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.style.color = on ? '#0066cc' : '#1d1d1f';
+    });
+    if (sections.length) {
+      const navIo = new IntersectionObserver((entries) => {
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (vis) setActive(vis.target.id);
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      sections.forEach((s) => navIo.observe(s));
+      this._cleanup.push(() => navIo.disconnect());
+    }
+
+    // 4. Card hover lift
+    q('main section article, main section [style*="border-radius:22px"][style*="padding:36px"]').forEach((card) => {
+      card.style.transition = (card.style.transition ? card.style.transition + ', ' : '') + 'box-shadow .35s ease, translate .35s ease';
+      const on = () => { card.style.translate = '0 -6px'; card.style.boxShadow = '0 18px 40px rgba(0,0,0,0.10)'; };
+      const off = () => { card.style.translate = '0 0'; card.style.boxShadow = 'none'; };
+      card.addEventListener('mouseenter', on);
+      card.addEventListener('mouseleave', off);
+      this._cleanup.push(() => { card.removeEventListener('mouseenter', on); card.removeEventListener('mouseleave', off); });
+    });
+
+    // 6. Hero graph field
+    // PRESET A (previous, saved): count w*h/20000 clamp 28-70 · r = 1.4 + rand*2.2 ·
+    //   hub p=0.14, hub radius x1.7 · k = hub?5:3 · edge cutoff 280 · drift 0.18
+    // PRESET B (current): fewer, larger, more varied nodes; hubs read as real hubs.
+    let cv = root.querySelector('#graph-hero');
+    if (cv) {
+      let ctx = cv.getContext('2d');
+      // The DC runtime can swap the DOM node under us — always work off a live query.
+      const liveCanvas = () => (root.querySelector('#graph-hero') || document.querySelector('#graph-hero'));
+      const syncCanvas = () => {
+        const el = liveCanvas();
+        if (el && el !== cv) { cv = el; ctx = cv.getContext('2d'); resizeOnly(); return true; }
+        return false;
+      };
+      const PALETTE = ['#0071e3', '#ff375f', '#30b0c7', '#ff9f0a', '#8944ab', '#34c759', '#5e5ce6'];
+      const rgba = (hex, a) => {
+        const n = parseInt(hex.slice(1), 16);
+        return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+      };
+      let w = 0, h = 0, nodes = [], edges = [], adj = [], comm = [], raf = 0, frame = 0;
+      let pointer = { x: -1e4, y: -1e4 };
+      let phase = 'appear', phaseFrame = 0, cursor = 0, sweep = 0, movedInSweep = 0, twoM = 1, activeNode = -1;
+      let hoverIdx = -1, dragIdx = -1, dragMoved = false, ripple = null;
+      const setStatus = (txt, color) => {
+        const t = root.querySelector('[data-louvain-text]') || document.querySelector('[data-louvain-text]');
+        const d = root.querySelector('[data-louvain-dot]') || document.querySelector('[data-louvain-dot]');
+        if (t) t.textContent = txt;
+        if (d && color) d.style.background = color;
+      };
+
+      // Re-point the backing store without throwing the simulation away.
+      const resizeOnly = () => {
+        const rect = cv.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const nw = rect.width, nh = rect.height;
+        if (!nw || !nh) return false;
+        const changed = Math.abs(nw - w) > 2 || Math.abs(nh - h) > 2;
+        w = nw; h = nh;
+        cv.width = Math.max(1, Math.floor(w * dpr));
+        cv.height = Math.max(1, Math.floor(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return changed;
+      };
+      const build = () => {
+        if (!resizeOnly()) { const r = cv.getBoundingClientRect(); w = r.width; h = r.height; }
+
+        const K = w < 700 ? 5 : 6;
+        const n = Math.max(64, Math.min(140, Math.round(w * h / 7600)));
+        const cx = w / 2, cy = h / 2;
+        const rx = Math.min(w * 0.40, 780), ry = Math.min(h * 0.33, 340);
+        const centers = Array.from({ length: K }, (_, g) => {
+          const a = (g / K) * Math.PI * 2 - Math.PI / 2;
+          return { x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry };
+        });
+        nodes = Array.from({ length: n }, (_, i) => {
+          const g = i % K;
+          const a = Math.random() * Math.PI * 2;
+          const rr = Math.pow(Math.random(), 0.7) * Math.min(w, h) * 0.21;
+          const hub = Math.random() < 0.12;
+          // power-law-ish sociability → a wide spread of degrees
+          const soc = hub ? 1.8 + Math.random() * 0.8 : 0.25 + Math.pow(Math.random(), 2.2) * 1.1;
+          return {
+            x: centers[g].x + Math.cos(a) * rr, y: centers[g].y + Math.sin(a) * rr,
+            vx: (Math.random() - 0.5) * 0.14, vy: (Math.random() - 0.5) * 0.14,
+            r: hub ? 6.5 + Math.random() * 4 : 2.6 + Math.pow(Math.random(), 2) * 3.6,
+            g, hub, soc, born: i * 0.7, a: 0
+          };
+        });
+
+        // planted partition: dense inside a group, sparse across
+        const seen = new Set();
+        edges = [];
+        const addEdge = (i, j) => {
+          if (i === j) return;
+          const key = Math.min(i, j) + ':' + Math.max(i, j);
+          if (seen.has(key)) return;
+          seen.add(key);
+          edges.push([Math.min(i, j), Math.max(i, j), 0]);
+        };
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            const same = nodes[i].g === nodes[j].g;
+            const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+            const soc = (nodes[i].soc || 1) * (nodes[j].soc || 1);
+            const p = same ? 0.34 * soc * (1 - Math.min(d, 420) / 780) : 0.0022 * soc;
+            if (Math.random() < p) addEdge(i, j);
+          }
+        }
+        // guarantee nobody is isolated
+        const deg = new Array(n).fill(0);
+        edges.forEach(([i, j]) => { deg[i]++; deg[j]++; });
+        for (let i = 0; i < n; i++) {
+          if (deg[i] > 0) continue;
+          let best = -1, bd = Infinity;
+          for (let j = 0; j < n; j++) {
+            if (j === i || nodes[j].g !== nodes[i].g) continue;
+            const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+            if (d < bd) { bd = d; best = j; }
+          }
+          if (best >= 0) { addEdge(i, best); deg[i]++; deg[best]++; }
+        }
+
+        adj = Array.from({ length: n }, () => []);
+        edges.forEach(([i, j]) => { adj[i].push(j); adj[j].push(i); });
+        twoM = Math.max(1, edges.length * 2);
+        comm = nodes.map((_, i) => i);          // Louvain starts from singletons
+        edges.forEach((e) => { e[2] = 0; });
+        phase = 'appear'; phaseFrame = 0; cursor = 0; sweep = 0; movedInSweep = 0; activeNode = -1;
+        setStatus('Generating graph', '#86868b');
+      };
+
+      const rebuildAdj = () => {
+        adj = Array.from({ length: nodes.length }, () => []);
+        edges.forEach(([i, j]) => { if (adj[i] && adj[j]) { adj[i].push(j); adj[j].push(i); } });
+        twoM = Math.max(1, edges.length * 2);
+      };
+      const rerun = (label) => {
+        rebuildAdj();
+        phase = 'move'; phaseFrame = 0; cursor = 0; sweep = 1; movedInSweep = 0;
+        setStatus(label, '#0071e3');
+      };
+      const nodeAt = (x, y, pad) => {
+        let best = -1, bd = Infinity;
+        nodes.forEach((p, i) => {
+          const d = Math.hypot(p.x - x, p.y - y);
+          if (d < Math.max(p.r + (pad || 10), 14) && d < bd) { bd = d; best = i; }
+        });
+        return best;
+      };
+      const addNodeAt = (x, y) => {
+        if (nodes.length > 120) return;
+        const hub = Math.random() < 0.15;
+        nodes.push({
+          x, y, vx: (Math.random() - 0.5) * 0.14, vy: (Math.random() - 0.5) * 0.14,
+          r: hub ? 6.5 + Math.random() * 3.5 : 3 + Math.random() * 2.6, g: -1, hub, born: 0, a: 0
+        });
+        const i = nodes.length - 1;
+        comm.push(i);
+        nodes
+          .map((p, j) => ({ j, d: Math.hypot(p.x - x, p.y - y) }))
+          .filter((o) => o.j !== i)
+          .sort((a, b) => a.d - b.d)
+          .slice(0, 3)
+          .forEach((o) => edges.push([Math.min(i, o.j), Math.max(i, o.j), 1]));
+        ripple = { x, y, t: 0 };
+        rerun('New node · re-running detection');
+      };
+
+      const GAMMA = 1.15;   // resolution: higher = more, smaller communities
+      const commStats = () => {
+        const tot = new Map(), inw = new Map();
+        nodes.forEach((_, i) => tot.set(comm[i], (tot.get(comm[i]) || 0) + adj[i].length));
+        edges.forEach(([i, j]) => { if (comm[i] === comm[j]) inw.set(comm[i], (inw.get(comm[i]) || 0) + 1); });
+        return { tot, inw };
+      };
+      const modularity = () => {
+        const { tot, inw } = commStats();
+        let Q = 0;
+        tot.forEach((t, c) => { Q += (inw.get(c) || 0) * 2 / twoM - Math.pow(t / twoM, 2); });
+        return Q;
+      };
+      // one node's local move (real modularity gain, as in Louvain's local moving phase)
+      const moveNode = (i) => {
+        const ki = adj[i].length;
+        if (!ki) return false;
+        const { tot } = commStats();
+        const links = new Map();
+        adj[i].forEach((j) => links.set(comm[j], (links.get(comm[j]) || 0) + 1));
+        const cur = comm[i];
+        const base = (links.get(cur) || 0) - GAMMA * ((tot.get(cur) || 0) - ki) * ki / twoM;
+        let bestC = cur, bestGain = 0;
+        links.forEach((kin, c) => {
+          if (c === cur) return;
+          const gain = kin - GAMMA * (tot.get(c) || 0) * ki / twoM - base;
+          if (gain > bestGain + 1e-9) { bestGain = gain; bestC = c; }
+        });
+        if (bestC === cur) return false;
+        comm[i] = bestC;
+        return true;
+      };
+
+      // The loop is owned by window, not by this mount — a remount must never kill it.
+      const L = (window.__louvainLoop = window.__louvainLoop || { raf: 0, watchdog: 0, frame: -1, gen: 0 });
+      const myGen = ++L.gen;              // only the newest mount's loop may run
+      // Aggregation: merge the community pair with the largest modularity gain (one per call)
+      const mergeStep = () => {
+        const { tot, inw } = commStats();
+        const size = new Map();
+        comm.forEach((c) => size.set(c, (size.get(c) || 0) + 1));
+        // never collapse the graph into one blob: keep at least 4 real communities,
+        // and never let one community swallow more than ~40% of the nodes
+        if (Array.from(size.values()).filter((v) => v > 1).length <= 5) return false;
+        const cap = Math.max(6, Math.round(nodes.length * 0.4));
+        const between = new Map();
+        edges.forEach(([i, j]) => {
+          const a = comm[i], b = comm[j];
+          if (a === b) return;
+          const key = Math.min(a, b) + ':' + Math.max(a, b);
+          between.set(key, (between.get(key) || 0) + 1);
+        });
+        let bestKey = null, bestGain = 0;
+        between.forEach((eij, key) => {
+          const [a, b] = key.split(':').map(Number);
+          if ((size.get(a) || 0) + (size.get(b) || 0) > cap) return;
+          const gain = eij / (twoM / 2) - GAMMA * 2 * ((tot.get(a) || 0) / twoM) * ((tot.get(b) || 0) / twoM);
+          if (gain > Math.max(bestGain, 0.0015)) { bestGain = gain; bestKey = key; }
+        });
+        if (!bestKey) return false;
+        const [a, b] = bestKey.split(':').map(Number);
+        const keep = (inw.get(a) || 0) >= (inw.get(b) || 0) ? a : b;
+        const drop = keep === a ? b : a;
+        comm = comm.map((c) => (c === drop ? keep : c));
+        return true;
+      };
+
+      const draw = () => {
+        if (myGen !== L.gen) return;                // stale closure from an earlier mount
+        if (!liveCanvas()) { L.raf = 0; return; }   // page gone; watchdog will revive
+        syncCanvas();
+        L.raf = requestAnimationFrame(draw);
+        raf = L.raf;
+        try { frameBody(); } catch (err) { /* one bad frame must never kill the loop */ }
+      };
+      const kick = () => {
+        if (L.raf) cancelAnimationFrame(L.raf);
+        L.raf = 0;
+        draw();
+      };
+
+      const frameBody = () => {
+        if (!w || !h || !nodes.length) { build(); }
+        ctx.clearRect(0, 0, w, h);
+        phaseFrame++;
+        const n = nodes.length;
+
+        // ---- phase machine -------------------------------------------------
+        if (phase === 'appear') {
+          if (phaseFrame > n * 0.9 + 40) { phase = 'edges'; phaseFrame = 0; setStatus('Linking nodes', '#86868b'); }
+        } else if (phase === 'edges') {
+          const per = Math.max(1, Math.round(edges.length / 70));
+          for (let k = 0; k < per; k++) { if (cursor < edges.length) edges[cursor++][2] = 1; }
+          if (cursor >= edges.length) {
+            phase = 'move'; phaseFrame = 0; cursor = 0; sweep = 1; movedInSweep = 0;
+            setStatus('Local moving (pass 1)', '#0071e3');
+          }
+        } else if (phase === 'move') {
+          if (phaseFrame % 5 === 0) {
+            activeNode = cursor % n;
+            if (moveNode(activeNode)) movedInSweep++;
+            cursor++;
+            if (cursor % n === 0) {
+              if (movedInSweep === 0 || sweep >= 6) {
+                phase = 'aggregate'; phaseFrame = 0; activeNode = -1;
+                setStatus('Aggregation', '#0071e3');
+              } else {
+                sweep++; movedInSweep = 0;
+                setStatus('Local moving (pass ' + sweep + ')', '#0071e3');
+              }
+            }
+          }
+        } else if (phase === 'aggregate') {
+          if (phaseFrame % 22 === 0 && phaseFrame < 520) mergeStep();
+          if (phaseFrame > 560) {
+            phase = 'settled'; phaseFrame = 0;
+            const sizes = new Map();
+            comm.forEach((c) => sizes.set(c, (sizes.get(c) || 0) + 1));
+            const k = Array.from(sizes.values()).filter((v) => v > 1).length;
+            setStatus(k + ' communities found · Q = ' + modularity().toFixed(2), '#34c759');
+          }
+        } else if (phase === 'settled') {
+          if (phaseFrame > 900 && dragIdx < 0 && hoverIdx < 0) { build(); return; }
+        }
+
+        const detected = phase === 'aggregate' || phase === 'settled';
+        // stable, non-repeating colours: rank communities by size, then index the palette
+        const order = Array.from(new Set(comm)).sort((a, b) => a - b);
+        const slot = new Map(order.map((c, k) => [c, k]));
+        // colour follows the community, but eased per node so reassignments don't strobe
+        const hexRgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+        nodes.forEach((p, i) => {
+          const t = hexRgb(PALETTE[(slot.get(comm[i]) || 0) % PALETTE.length]);
+          if (!p.c) p.c = t.slice();
+          for (let k = 0; k < 3; k++) p.c[k] += (t[k] - p.c[k]) * 0.055;
+        });
+        const colorOf = (i) => {
+          const c = nodes[i].c || [29, 29, 31];
+          return [Math.round(c[0]), Math.round(c[1]), Math.round(c[2])];
+        };
+        const rgbaOf = (i, a) => 'rgba(' + colorOf(i).join(',') + ',' + a + ')';
+
+        // ---- motion --------------------------------------------------------
+        const centroids = new Map();
+        if (phase === 'move' || detected) {
+          const acc = new Map();
+          nodes.forEach((p, i) => {
+            const c = comm[i];
+            const a = acc.get(c) || { x: 0, y: 0, n: 0 };
+            a.x += p.x; a.y += p.y; a.n++;
+            acc.set(c, a);
+          });
+          acc.forEach((a, c) => centroids.set(c, { x: a.x / a.n, y: a.y / a.n, n: a.n }));
+        }
+        hoverIdx = dragIdx >= 0 ? dragIdx : nodeAt(pointer.x, pointer.y, 12);
+        const hoverComm = hoverIdx >= 0 ? comm[hoverIdx] : null;
+        nodes.forEach((p, i) => {
+          if (i === dragIdx) { p.x = pointer.x; p.y = pointer.y; p.vx = 0; p.vy = 0; return; }
+          if (!reduce) {
+            p.x += p.vx; p.y += p.vy;
+            const ct = centroids.get(comm[i]);
+            if (ct && ct.n > 1) {
+              const pull = detected ? 0.008 : 0.007;
+              p.x += (ct.x - p.x) * pull;
+              p.y += (ct.y - p.y) * pull;
+            }
+          }
+          if (p.x < 12 || p.x > w - 12) p.vx *= -1;
+          if (p.y < 12 || p.y > h - 12) p.vy *= -1;
+          p.a = Math.min(1, p.a + (phaseFrame > p.born || phase !== 'appear' ? 0.06 : 0));
+        });
+
+        // ---- community halos ----------------------------------------------
+        if (detected) {
+          const grow = phase === 'aggregate' ? Math.min(1, phaseFrame / 90) : 1;
+          centroids.forEach((ct, c) => {
+            if (ct.n < 3) return;
+            let rad = 0;
+            nodes.forEach((p, i) => {
+              if (comm[i] !== c) return;
+              rad = Math.max(rad, Math.hypot(p.x - ct.x, p.y - ct.y));
+            });
+            const col = PALETTE[(slot.get(c) || 0) % PALETTE.length];
+            const R = (rad + 26) * grow;
+            const g = ctx.createRadialGradient(ct.x, ct.y, R * 0.25, ct.x, ct.y, R);
+            g.addColorStop(0, rgba(col, 0.075));
+            g.addColorStop(1, rgba(col, 0));
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(ct.x, ct.y, R, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        // ---- edges ----------------------------------------------------------
+        edges.forEach(([i, j, on]) => {
+          const a = nodes[i], b = nodes[j];
+          if (!a || !b || !on) return;
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (!(d > 0)) return;
+          const ux = (b.x - a.x) / d, uy = (b.y - a.y) / d;
+          const ra = a.r + 1.5, rb = b.r + 1.5;
+          if (d <= ra + rb) return;
+          const same = comm[i] === comm[j];
+          const dim = hoverComm !== null && comm[i] !== hoverComm && comm[j] !== hoverComm ? 0.3 : 1;
+          const span = Math.hypot(w, h);
+          const fade = (1 - Math.min(d, span) / (span * 1.15)) * dim;
+          if (detected || phase === 'move') {
+            ctx.strokeStyle = same
+              ? rgbaOf(i, (0.10 + fade * 0.30).toFixed(3))
+              : 'rgba(29,29,31,' + (0.05 + fade * 0.05).toFixed(3) + ')';
+          } else {
+            ctx.strokeStyle = 'rgba(29,29,31,' + (0.06 + fade * 0.12).toFixed(3) + ')';
+          }
+          ctx.lineWidth = same && detected ? 1.15 : 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x + ux * ra, a.y + uy * ra);
+          ctx.lineTo(b.x - ux * rb, b.y - uy * rb);
+          ctx.stroke();
+        });
+
+        // ---- nodes ----------------------------------------------------------
+        nodes.forEach((p, i) => {
+          if (p.a <= 0) return;
+          const near = Math.min(Math.hypot(p.x - pointer.x, p.y - pointer.y), 220);
+          const glow = 1 - near / 220;
+          const inHover = hoverComm === null || comm[i] === hoverComm;
+          const dim = inHover ? 1 : 0.28;
+          const R = p.r * (1 + glow * 0.35) * (0.4 + 0.6 * p.a) * (inHover && hoverComm !== null ? 1.25 : 1);
+          ctx.fillStyle = (phase === 'move' || detected)
+            ? rgbaOf(i, ((0.34 + glow * 0.36) * p.a * dim).toFixed(3))
+            : 'rgba(29,29,31,' + (((p.hub ? 0.30 : 0.20) + glow * 0.28) * p.a * dim).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, R, 0, Math.PI * 2);
+          ctx.fill();
+          if (i === hoverIdx) {
+            ctx.strokeStyle = rgbaOf(i, 0.5);
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(p.x, p.y, R + 7, 0, Math.PI * 2); ctx.stroke();
+          }
+        });
+
+        if (ripple) {
+          ripple.t += 1;
+          const pr = ripple.t * 3.4;
+          ctx.strokeStyle = 'rgba(0,113,227,' + Math.max(0, 0.35 - ripple.t / 90).toFixed(3) + ')';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(ripple.x, ripple.y, pr, 0, Math.PI * 2); ctx.stroke();
+          if (ripple.t > 32) ripple = null;
+        }
+        frame++;
+      };
+      const onMove = (e) => {
+        if (!cv) return;
+        const r = cv.getBoundingClientRect();
+        pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
+      };
+      const onLeave = () => { pointer = { x: -1e4, y: -1e4 }; dragIdx = -1; };
+      const localXY = (e) => {
+        const r = cv.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      };
+      const onDown = (e) => {
+        const p = localXY(e);
+        pointer = p;
+        dragIdx = nodeAt(p.x, p.y, 8);
+        dragMoved = false;
+        if (dragIdx >= 0) { cv.style.cursor = 'grabbing'; e.preventDefault(); }
+      };
+      const onUp = (e) => {
+        const p = localXY(e);
+        if (dragIdx >= 0) {
+          if (dragMoved) rerun('Node moved · re-running detection');
+          dragIdx = -1;
+          cv.style.cursor = 'crosshair';
+          return;
+        }
+        if (nodeAt(p.x, p.y, 8) < 0 && p.x > 0 && p.y > 0 && p.x < w && p.y < h) addNodeAt(p.x, p.y);
+      };
+      const onHoverCursor = (e) => {
+        if (dragIdx >= 0) { dragMoved = true; return; }
+        const p = localXY(e);
+        cv.style.cursor = nodeAt(p.x, p.y, 8) >= 0 ? 'grab' : 'crosshair';
+      };
+      const onResize = () => { if (resizeOnly()) build(); if (!L.raf) kick(); };
+      build();
+      kick();
+      // watchdog: if the loop ever stops (remount, background tab, thrown frame), restart it
+      if (L.watchdog) clearInterval(L.watchdog);
+      L.watchdog = setInterval(() => {
+        if (!liveCanvas()) return;      // nothing on screen; keep waiting
+        if (frame === L.frame) kick();  // loop stalled or died with a stale closure
+        L.frame = frame;
+      }, 400);
+      const host = cv.parentElement;
+      host.addEventListener('mousemove', onMove);
+      host.addEventListener('mouseleave', onLeave);
+      cv.addEventListener('mousemove', onHoverCursor);
+      cv.addEventListener('mousedown', onDown);
+      window.addEventListener('mouseup', onUp);
+      window.addEventListener('resize', onResize);
+      this._cleanup.push(() => {
+        // Deliberately leave L.watchdog running: it is the only thing that can
+        // revive the loop after a remount, and it self-parks when the canvas is gone.
+        window.removeEventListener('mouseup', onUp);
+        host.removeEventListener('mousemove', onMove);
+        host.removeEventListener('mouseleave', onLeave);
+        window.removeEventListener('resize', onResize);
+      });
+    }
+  }
+  componentWillUnmount() { (this._cleanup || []).forEach((f) => f()); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
