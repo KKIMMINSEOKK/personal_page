@@ -25,6 +25,8 @@
   }
   [data-pulse] { animation: navPulse 2.4s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { [data-pulse] { animation: none; } }
+  [data-wip] > summary::-webkit-details-marker { display: none; }
+  [data-wip][open] [data-wip-chev] { transform: rotate(180deg); }
 </style>
 </helmet>
 
@@ -110,10 +112,24 @@
         <div style="background:#fff; border-radius:22px; padding:8px 36px; margin-bottom:56px">
           <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:26px 0; border-bottom:1px solid #e8e8ed">
             <div>
-              <div style="font-size:19px; font-weight:600; line-height:1.35; margin-bottom:6px; color:#0066cc">The s-Hypercore: A Cohesive Subhypergraph Model Based on Decayed Engagement Strength</div>
+              <div style="font-size:19px; font-weight:600; line-height:1.35; margin-bottom:6px">WSCAN++: Mutual-Support Structural Clustering for Weighted Networks</div>
+              <div style="font-size:16px; color:#6e6e73">Taejoon Han, Seungchan Choi, Hyewon Kim, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Dahee Kim, Junghoon Kim, Sungsu Lim, Seungil Wi</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">ACM WSDM 2027<br><a href="https://drive.google.com/file/d/177KCCFBk0m4rVSRgaA058lkkJ63GJs0p/view?usp=sharing" target="_blank" rel="noopener">Appendix</a></div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:26px 0; border-bottom:1px solid #e8e8ed">
+            <div>
+              <div style="font-size:19px; font-weight:600; line-height:1.35; margin-bottom:6px">GARDEN: Graph-Aware Refinement with Description-guided Expansion for text-attributed Network clustering</div>
+              <div style="font-size:16px; color:#6e6e73">Yeji An, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Dahee Kim, Junghoon Kim</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">IEEE BigComp 2027</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:26px 0; border-bottom:1px solid #e8e8ed">
+            <div>
+              <div style="font-size:19px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://ieeexplore.ieee.org/abstract/document/11660353/" target="_blank" rel="noopener">The s-Hypercore: A Cohesive Subhypergraph Model Based on Decayed Engagement Strength</a></div>
               <div style="font-size:16px; color:#6e6e73"><strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Dahee Kim, Taejoon Han, Junghoon Kim, Seungil Wi, Jonghyeok Park</div>
             </div>
-            <div style="font-size:15px; color:#6e6e73">IEEE TKDE 2027<br>SCIE Q1</div>
+            <div style="font-size:15px; color:#6e6e73">IEEE TKDE 2026<br>SCIE Q1 · <a href="https://drive.google.com/file/d/1ZGbPHMcieUF850jQdnX-f-gKpLtGHyoE/view?usp=sharing" target="_blank" rel="noopener">Appendix</a></div>
           </div>
           <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:26px 0; border-bottom:1px solid #e8e8ed">
             <div>
@@ -135,10 +151,17 @@
         <div style="background:#fff; border-radius:22px; padding:8px 36px">
           <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
             <div>
+              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px">RASR: 문서 집합 기반 답변 유지도를 활용한 RAG 재순위화</div>
+              <div style="font-size:16px; color:#6e6e73">Taehoon Kim, Sehan Kim, Sangseok Kim, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Junghoon Kim</div>
+            </div>
+            <div style="font-size:15px; color:#6e6e73">KSC 2026<br>Best paper awarded</div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
+            <div>
               <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003240013" target="_blank" rel="noopener">(k,o)-core: Cohesive Subgraph Mining in Multi-Order Graphs</a></div>
               <div style="font-size:16px; color:#6e6e73">{<strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Hyewon Kim}, Song Kim, Junghoon Kim</div>
             </div>
-            <div style="font-size:15px; color:#6e6e73">데이터베이스 연구 2025</div>
+            <div style="font-size:15px; color:#6e6e73">데이터베이스 연구 2025<br>Best paper awarded</div>
           </div>
           <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
             <div>
@@ -154,34 +177,49 @@
             </div>
             <div style="font-size:15px; color:#6e6e73">KDBC 2025</div>
           </div>
-          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
-            <div>
-              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/1ThsaXoOXNz1fNTjNVUc1WzR2XEMUzXBP/view?usp=sharing" target="_blank" rel="noopener">Decay-Driven Analysis of Hypergraph Cores: Linking Engagement with Cohesion</a></div>
-              <div style="font-size:16px; color:#6e6e73"><strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Dahee Kim, Junghoon Kim</div>
+          <details data-wip="1">
+            <summary style="list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:20px 0; font-size:15px; font-weight:600; color:#0066cc">
+              <span>Work-in-progress posters · 5</span>
+              <span data-wip-chev="1" style="font-size:13px; color:#86868b; transition:transform .22s cubic-bezier(.22,.61,.36,1)">⌄</span>
+            </summary>
+            <div style="border-top:1px solid #e8e8ed">
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
+              <div>
+                <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px">Quantum-based Conductance Optimisation for Community Search</div>
+                <div style="font-size:16px; color:#6e6e73"><strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Junghoon Kim</div>
+              </div>
+              <div style="font-size:15px; color:#6e6e73">KDBC 2026</div>
             </div>
-            <div style="font-size:15px; color:#6e6e73">KDBC 2025 · WiP<br>Best poster awarded</div>
-          </div>
-          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
-            <div>
-              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/1AGcRID44nwagj_cyQjpw1rGXWYW_IrkT/view?usp=sharing" target="_blank" rel="noopener">Weighted Structural Similarity for Density-Based Graph Clustering</a></div>
-              <div style="font-size:16px; color:#6e6e73">{Seungchan Choi, Taejoon Han}, Dahee Kim, Hyewon Kim, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Junghoon Kim</div>
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
+              <div>
+                <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/1ThsaXoOXNz1fNTjNVUc1WzR2XEMUzXBP/view?usp=sharing" target="_blank" rel="noopener">Decay-Driven Analysis of Hypergraph Cores: Linking Engagement with Cohesion</a></div>
+                <div style="font-size:16px; color:#6e6e73"><strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Dahee Kim, Junghoon Kim</div>
+              </div>
+              <div style="font-size:15px; color:#6e6e73">KDBC 2025<br>Best poster awarded</div>
             </div>
-            <div style="font-size:15px; color:#6e6e73">KDBC 2025 · WiP</div>
-          </div>
-          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
-            <div>
-              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/12A7jzrjAblFHxdVN3UH2ACUVOv-LEYNV/view?usp=sharing" target="_blank" rel="noopener">NHSCAN: Node-based Hypergraph SCAN</a></div>
-              <div style="font-size:16px; color:#6e6e73">Taejoon Han, Seungchan Choi, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Hyewon Kim, Dahee Kim, Junghoon Kim</div>
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
+              <div>
+                <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/1AGcRID44nwagj_cyQjpw1rGXWYW_IrkT/view?usp=sharing" target="_blank" rel="noopener">Weighted Structural Similarity for Density-Based Graph Clustering</a></div>
+                <div style="font-size:16px; color:#6e6e73">{Seungchan Choi, Taejoon Han}, Dahee Kim, Hyewon Kim, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Junghoon Kim</div>
+              </div>
+              <div style="font-size:15px; color:#6e6e73">KDBC 2025</div>
             </div>
-            <div style="font-size:15px; color:#6e6e73">KDBC 2025 · WiP</div>
-          </div>
-          <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0">
-            <div>
-              <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/1ubA-rUaiQq5tI0uEd7C2K8MZ4fU-ga5s/view?usp=sharing" target="_blank" rel="noopener">A Trie Framework for Efficient Core Computation in Hypergraphs</a></div>
-              <div style="font-size:16px; color:#6e6e73">Dahee Kim, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Hyeongmin Son, Junghoon Kim</div>
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0; border-bottom:1px solid #e8e8ed">
+              <div>
+                <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/12A7jzrjAblFHxdVN3UH2ACUVOv-LEYNV/view?usp=sharing" target="_blank" rel="noopener">NHSCAN: Node-based Hypergraph SCAN</a></div>
+                <div style="font-size:16px; color:#6e6e73">Taejoon Han, Seungchan Choi, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Hyewon Kim, Dahee Kim, Junghoon Kim</div>
+              </div>
+              <div style="font-size:15px; color:#6e6e73">KDBC 2025</div>
             </div>
-            <div style="font-size:15px; color:#6e6e73">KDBC 2025 · WiP</div>
-          </div>
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:28px; padding:24px 0">
+              <div>
+                <div style="font-size:18px; font-weight:600; line-height:1.35; margin-bottom:6px"><a href="https://drive.google.com/file/d/1ubA-rUaiQq5tI0uEd7C2K8MZ4fU-ga5s/view?usp=sharing" target="_blank" rel="noopener">A Trie Framework for Efficient Core Computation in Hypergraphs</a></div>
+                <div style="font-size:16px; color:#6e6e73">Dahee Kim, <strong style="font-weight:600; color:#1d1d1f">Minseok Kim</strong>, Hyeongmin Son, Junghoon Kim</div>
+              </div>
+              <div style="font-size:15px; color:#6e6e73">KDBC 2025</div>
+            </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -191,17 +229,24 @@
         <h2 style="font-size:48px; font-weight:700; letter-spacing:-0.02em; text-align:center; margin-bottom:48px">Awards</h2>
         <div style="background:#f5f5f7; border-radius:22px; padding:8px 36px">
           <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0; border-bottom:1px solid #e0e0e5">
-            <div style="font-size:15px; color:#6e6e73">2025</div>
+            <div style="font-size:15px; color:#6e6e73">2026</div>
             <div>
-              <div style="font-size:19px; font-weight:600">우수포스터상 — Best Poster Award</div>
-              <div style="font-size:16px; color:#6e6e73; margin-top:4px">Korea Database Conference 2025 · <a href="https://drive.google.com/file/d/1_hwYNetzSIZiL218NQqjDGNsWuCM55_r/view?usp=sharing" target="_blank" rel="noopener">certificate</a></div>
+              <div style="font-size:19px; font-weight:600">소사이어티 우수논문상 — Outstanding Paper Award</div>
+              <div style="font-size:16px; color:#6e6e73; margin-top:4px">Korean Institute of Information Scientists and Engineers (KIISE) Society · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003240013" target="_blank" rel="noopener">(k,o)-core: Cohesive Subgraph Mining in Multi-Order Graphs</a></div>
             </div>
           </div>
-          <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0">
+          <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0; border-bottom:1px solid #e0e0e5">
             <div style="font-size:15px; color:#6e6e73">2026.03 — Present</div>
             <div>
               <div style="font-size:19px; font-weight:600">National Scholarship for Graduate Studies</div>
               <div style="font-size:16px; color:#6e6e73; margin-top:4px">Ulsan National Institute of Science and Technology</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0">
+            <div style="font-size:15px; color:#6e6e73">2025</div>
+            <div>
+              <div style="font-size:19px; font-weight:600">우수포스터상 — Best Poster Award</div>
+              <div style="font-size:16px; color:#6e6e73; margin-top:4px">Korea Database Conference 2025 · <a href="https://drive.google.com/file/d/1_hwYNetzSIZiL218NQqjDGNsWuCM55_r/view?usp=sharing" target="_blank" rel="noopener">certificate</a></div>
             </div>
           </div>
         </div>
@@ -264,6 +309,13 @@
         <h2 style="font-size:48px; font-weight:700; letter-spacing:-0.02em; text-align:center; margin-bottom:14px">Experience</h2>
         <p style="font-size:19px; color:#6e6e73; text-align:center; margin:0 auto 48px">Internships, TA work, reviewing, talks.</p>
         <div style="background:#fff; border-radius:22px; padding:12px 36px">
+          <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0; border-bottom:1px solid #e8e8ed">
+            <div style="font-size:15px; color:#86868b">2026.09 – 2026.12</div>
+            <div>
+              <div style="font-size:19px; font-weight:600">PBL (Project-Based Learning) - Teaching Assistant</div>
+              <div style="font-size:16px; color:#6e6e73; margin-top:4px">2026 노바투스아카데미아 AI 실무자과정(울산) 9기</div>
+            </div>
+          </div>
           <div style="display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; padding:26px 0; border-bottom:1px solid #e8e8ed">
             <div style="font-size:15px; color:#86868b">2026.07 – 2026.08</div>
             <div>
